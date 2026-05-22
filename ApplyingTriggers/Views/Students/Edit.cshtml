@@ -1,0 +1,89 @@
+﻿@model ApplyingTriggers.Models.Students
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Student</h4>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+
+        <form asp-action="Edit" enctype="multipart/form-data">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <input type="hidden" asp-for="StudentId" />
+
+            <div class="form-group">
+                <label asp-for="FirstName" class="control-label"></label>
+                <input asp-for="FirstName" class="form-control" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="LastName" class="control-label"></label>
+                <input asp-for="LastName" class="form-control" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="CourseCode" class="control-label"></label>
+
+                <input asp-for="CourseCode" class="form-control" />
+
+                <span asp-validation-for="CourseCode" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Phone" class="control-label"></label>
+                <input asp-for="Phone" class="form-control" />
+                <span asp-validation-for="Phone" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="FeePending" class="control-label"></label>
+                <input asp-for="FeePending" class="form-control" />
+                <span asp-validation-for="FeePending" class="text-danger"></span>
+            </div>
+
+            <!-- Current Photo -->
+            <div class="form-group mt-2">
+                <img src="@Url.Content(Model.PhotoPath)"
+                     alt="Student Photo"
+                     style="max-width:100px; max-height:100px;" />
+            </div>
+
+            <!-- Upload New Photo -->
+            <div class="form-group mt-2">
+                <label>Change Photo</label>
+                <input type="file" name="photo" class="form-control" />
+            </div>
+            <div class="form-group mt-2">
+                <input type="checkbox" name="removePhoto" value="true" />
+
+                <label>Remove Current Photo</label>
+            </div>
+            <br>
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>

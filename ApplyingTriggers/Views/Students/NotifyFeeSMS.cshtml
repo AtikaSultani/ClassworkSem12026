@@ -1,0 +1,16 @@
+﻿@{
+    ViewBag.Title = "Notify fee pending information";
+}
+
+@if (ViewBag.AlertMessage != null)
+{
+    <script>
+        alert('@ViewBag.AlertMessage');
+    </script>
+}
+
+<h2>SMS notification sent</h2>
+<p>
+    The SMS notification regarding pending fees has been successfully sent to student
+</p>
+<button onclick="history.back()" class="btn btn-secondary">Back</button>

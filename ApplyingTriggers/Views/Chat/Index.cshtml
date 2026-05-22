@@ -1,0 +1,51 @@
+﻿@{
+    ViewData["Title"] = "Chat Room";
+}
+
+<div class="container mt-4">
+    <h3>Simple Chat</h3>
+    <div class="mb-2">
+        <input id="userInput" class="form-control mb-2" placeholder="Enter your name" />
+        <input id="messageInput" class="form-control mb-2" placeholder="Type a message" />
+        <button id="sendButton" class="btn btn-primary">Send</button>
+    </div>
+
+    <ul id="messagesList" class="list-group"></ul>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+<script>
+    // Create a connection to the SignalR hub
+    // Listen for incoming messages from the hub - receive messages
+    // this is the pipe through which messages will travel between browser and server
+    // it is the IPC channel browser <-> server <-> other browsers
+    const connection = new signalR.HubConnectionBuilder()
+    .withUrl("/chathub")
+    .build();
+
+    // listen for server-side broadcast
+    // when server invokes this method, all connected browsers
+    // will receive the message and execute this callback
+    // this is the real-time IPC event happening the browser
+    connection.on("ReceiveMessage", (user, message, time) => {
+    const li = document.createElement("li");
+    li.classList.add("list-group-item");
+    li.textContent = `${time} | ${user}: ${message}`;
+    document.getElementById("messagesList").appendChild(li);
+    });
+
+    // Start the connection to the hub
+    // if it fails (e.g. server is not running), log the error to console
+    connection.start().catch(err => console.error(err.toString()));
+
+    // Send a message to the hub when the send button is clicked
+    // this will invoke the SendMessage method on the server-side hub
+    // the server will then broadcast this message to all connected clients
+    // this is the client -> server part of IPC flow
+    document.getElementById("sendButton").addEventListener("click", () => {
+    const user = document.getElementById("userInput").value;
+    const message = document.getElementById("messageInput").value;
+    connection.invoke("SendMessage", user, message);
+    document.getElementById("messageInput").value = "";
+    });
+</script>
